@@ -1,0 +1,219 @@
+{
+  "info": {
+    "name": "Crypto Sentinel API",
+    "description": "Complete API collection for Crypto Sentinel - Price Alert System",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_postman_id": "crypto-sentinel-api-collection"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "item": [
+        {
+          "name": "Get Health Status",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/health",
+              "host": ["{{baseUrl}}"],
+              "path": ["health"]
+            },
+            "description": "Check if the Crypto Sentinel server is running and get monitor status"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Alert Management",
+      "item": [
+        {
+          "name": "Create Alert",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cryptocurrency\": \"BTC\",\n  \"targetPrice\": 50000,\n  \"userId\": \"user123\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/alerts",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "alerts"]
+            },
+            "description": "Create a new price alert for a cryptocurrency"
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Alerts",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/alerts?page=1&limit=10&userId=user123&status=ACTIVE",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "alerts"],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1",
+                  "description": "Page number for pagination (default: 1)"
+                },
+                {
+                  "key": "limit",
+                  "value": "10",
+                  "description": "Number of items per page (default: 10, max: 100)"
+                },
+                {
+                  "key": "userId",
+                  "value": "user123",
+                  "description": "Filter alerts by user ID"
+                },
+                {
+                  "key": "status",
+                  "value": "ACTIVE",
+                  "description": "Filter alerts by status (ACTIVE, TRIGGERED, etc.)"
+                }
+              ]
+            },
+            "description": "Get all alerts with optional filtering and pagination"
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Alert",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/alerts/:alertId",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "alerts", ":alertId"],
+              "variable": [
+                {
+                  "key": "alertId",
+                  "value": "507f1f77bcf86cd799439011",
+                  "description": "Alert ID to delete"
+                }
+              ]
+            },
+            "description": "Soft delete an alert by ID"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Price APIs",
+      "item": [
+        {
+          "name": "Get Supported Cryptocurrencies",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/alerts/prices/supported",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "alerts", "prices", "supported"]
+            },
+            "description": "Get the complete list of supported cryptocurrencies"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Current Price",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/alerts/prices/:symbol?useCache=false",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "alerts", "prices", ":symbol"],
+              "query": [
+                {
+                  "key": "useCache",
+                  "value": "false",
+                  "description": "Set to false to force fresh price from API instead of cached price"
+                }
+              ],
+              "variable": [
+                {
+                  "key": "symbol",
+                  "value": "BTC",
+                  "description": "Cryptocurrency symbol (e.g., BTC, ETH, ADA)"
+                }
+              ]
+            },
+            "description": "Get the current price for a specific cryptocurrency"
+          },
+          "response": []
+        },
+        {
+          "name": "Get BTC Price",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/alerts/prices/BTC",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "alerts", "prices", "BTC"]
+            },
+            "description": "Get the current price for Bitcoin (BTC)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Batch Prices",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"symbols\": [\"BTC\", \"ETH\", \"ADA\", \"SOL\"]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/alerts/prices/batch",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "alerts", "prices", "batch"]
+            },
+            "description": "Get current prices for multiple cryptocurrencies (max 10 symbols per request)"
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Set base URL variable if not set",
+          "if (!pm.environment.get('baseUrl')) {",
+          "    pm.environment.set('baseUrl', 'http://localhost:3000');",
+          "}"
+        ]
+      }
+    }
+  ]
+}
