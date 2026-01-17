@@ -1,0 +1,31 @@
+version: '3.8'
+
+services:
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - MONGODB_URI=mongodb://mongodb:27017/crypto-sentinel
+      - PORT=3000
+    depends_on:
+      - mongodb
+    networks:
+      - crypto-sentinel
+
+  mongodb:
+    image: mongo:7-jammy
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+    networks:
+      - crypto-sentinel
+
+volumes:
+  mongodb_data:
+
+networks:
+  crypto-sentinel:
+    driver: bridge

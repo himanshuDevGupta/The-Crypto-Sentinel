@@ -1,0 +1,34 @@
+# Node modules
+node_modules/
+
+# Dist build output
+dist/
+
+# Environment variables
+.env
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+logs/
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# vscode settings
+.vscode/
+
+# TypeScript cache
+*.tsbuildinfo
+
+# IDE files
+.idea/
+*.swp
+*.swo
+
+# Coverage
+coverage/
